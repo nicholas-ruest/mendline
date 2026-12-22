@@ -27,7 +27,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ripgrep jq libxml2-utils
       - uses: taiki-e/install-action@v2
         with:
-          tool: cargo-audit@0.21.2,wasm-pack@0.15.1
+          tool: cargo-audit@0.22.2,wasm-pack@0.15.1
       - run: npm ci --prefix frontend && cd frontend && npx playwright install --with-deps chromium
       - run: ./scripts/validate.sh
       - run: tar -czf mendline-evidence-${GITHUB_SHA}.tar.gz evidence docs/assets inventories
