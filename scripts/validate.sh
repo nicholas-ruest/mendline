@@ -7,7 +7,7 @@ cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo test --workspace --all-features
 cargo build --workspace --release --all-features
 RUSTDOCFLAGS='-D warnings' cargo doc --workspace --all-features --no-deps
-cargo package --workspace --allow-dirty
+cargo package --workspace --allow-dirty --list >/dev/null
 if rg -n 'unsafe\s*\{' crates -g '*.rs'; then echo 'unsafe block found' >&2; exit 1; fi
 cargo audit
 npm ci --prefix frontend

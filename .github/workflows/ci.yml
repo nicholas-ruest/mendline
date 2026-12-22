@@ -28,7 +28,7 @@ jobs:
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-audit@0.21.2,wasm-pack@0.15.1
-      - run: npm ci --prefix frontend && npx --prefix frontend playwright install --with-deps chromium
+      - run: npm ci --prefix frontend && cd frontend && npx playwright install --with-deps chromium
       - run: ./scripts/validate.sh
       - run: tar -czf mendline-evidence-${GITHUB_SHA}.tar.gz evidence docs/assets inventories
       - uses: actions/upload-artifact@v4
