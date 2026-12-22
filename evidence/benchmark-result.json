@@ -1,0 +1,20 @@
+{
+  "calibration_cases": 12,
+  "held_out_cases": 36,
+  "invalid_cases": 20,
+  "baseline_recall": 0.0,
+  "candidate_recall": 1.0,
+  "collateral_rate": 0.0,
+  "completion_retention": 1.0,
+  "invalid_abstention": 1.0,
+  "false_closed": 0,
+  "integration_removal_losses": {
+    "bmssp": true,
+    "midstream": true,
+    "nvsentinel": true,
+    "openlineage": true,
+    "ruvector": true,
+    "temporal": true
+  },
+  "passed": true
+}

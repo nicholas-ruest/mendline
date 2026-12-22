@@ -1,0 +1,16 @@
+[package]
+name = "mend-benchmark"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+mend-contract = { version = "0.1.0", path = "../mend-contract" }
+mend-nvsentinel = { version = "0.1.0", path = "../mend-nvsentinel" }
+mend-openlineage = { version = "0.1.0", path = "../mend-openlineage" }
+mend-planner = { version = "0.1.0", path = "../mend-planner" }
+mend-ruvector = { version = "0.1.0", path = "../mend-ruvector" }
+mend-temporal = { version = "0.1.0", path = "../mend-temporal" }
+serde = { workspace = true, features = ["derive"] }

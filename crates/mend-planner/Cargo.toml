@@ -1,0 +1,14 @@
+[package]
+name = "mend-planner"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+mend-authority = { version = "0.1.0", path = "../mend-authority" }
+mend-bmssp = { version = "0.1.0", path = "../mend-bmssp" }
+mend-contract = { version = "0.1.0", path = "../mend-contract" }
+mend-disclosure = { version = "0.1.0", path = "../mend-disclosure" }
+mend-preservation = { version = "0.1.0", path = "../mend-preservation" }

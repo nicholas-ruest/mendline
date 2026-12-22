@@ -1,0 +1,16 @@
+[package]
+name = "mend-wasm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+console_error_panic_hook.workspace = true
+mend-app = { version = "0.1.0", path = "../mend-app" }
+serde_json.workspace = true
+wasm-bindgen.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]

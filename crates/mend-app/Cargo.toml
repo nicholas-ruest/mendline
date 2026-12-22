@@ -1,0 +1,30 @@
+[package]
+name = "mend-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+mend-ancestry = { version = "0.1.0", path = "../mend-ancestry" }
+mend-authority = { version = "0.1.0", path = "../mend-authority" }
+mend-benchmark = { version = "0.1.0", path = "../mend-benchmark" }
+mend-bmssp = { version = "0.1.0", path = "../mend-bmssp" }
+mend-compensation = { version = "0.1.0", path = "../mend-compensation" }
+mend-contract = { version = "0.1.0", path = "../mend-contract" }
+mend-disclosure = { version = "0.1.0", path = "../mend-disclosure" }
+mend-durability = { version = "0.1.0", path = "../mend-durability" }
+mend-export = { version = "0.1.0", path = "../mend-export" }
+mend-intake = { version = "0.1.0", path = "../mend-intake" }
+mend-midstream = { version = "0.1.0", path = "../mend-midstream" }
+mend-nvsentinel = { version = "0.1.0", path = "../mend-nvsentinel" }
+mend-openlineage = { version = "0.1.0", path = "../mend-openlineage" }
+mend-planner = { version = "0.1.0", path = "../mend-planner" }
+mend-preservation = { version = "0.1.0", path = "../mend-preservation" }
+mend-receipt = { version = "0.1.0", path = "../mend-receipt" }
+mend-ruvector = { version = "0.1.0", path = "../mend-ruvector" }
+mend-temporal = { version = "0.1.0", path = "../mend-temporal" }
+mend-timeline = { version = "0.1.0", path = "../mend-timeline" }
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true

@@ -1,0 +1,9 @@
+/target
+node_modules/
+test-results/
+/dist
+/frontend/pkg
+*.log
+.DS_Store
+/evidence/playwright-report/
+/evidence/*-happy.png

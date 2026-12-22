@@ -1,0 +1,50 @@
+name: exact-sha-validation
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.85.0
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt,clippy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: sudo apt-get update && sudo apt-get install -y ripgrep jq libxml2-utils
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-audit@0.21.2,wasm-pack@0.15.1
+      - run: npm ci --prefix frontend && npx --prefix frontend playwright install --with-deps chromium
+      - run: ./scripts/validate.sh
+      - run: tar -czf mendline-evidence-${GITHUB_SHA}.tar.gz evidence docs/assets inventories
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mendline-evidence-${{ github.sha }}
+          path: mendline-evidence-${{ github.sha }}.tar.gz
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: validate
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Deploy exact validated SHA
+        id: deployment
+        uses: actions/deploy-pages@v4

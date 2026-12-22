@@ -1,0 +1,196 @@
+{
+  "case": {
+    "case_id": "case-1042",
+    "task_disposition": "completed",
+    "budget_seconds": 180,
+    "authority_epoch": 7,
+    "current_epoch": 7,
+    "durability_ticks": 3,
+    "target_before_hash": "invoice-overcharged-v1",
+    "target_after_hash": "invoice-refunded-v2",
+    "durability_observations": [
+      "invoice-refunded-v2",
+      "invoice-refunded-v2",
+      "invoice-refunded-v2"
+    ],
+    "effects": [
+      {
+        "id": "charge",
+        "parent": null,
+        "entity": "invoice-88",
+        "kind": "billing",
+        "wrong": true,
+        "reversible": true,
+        "repair_seconds": 34,
+        "confidence": 0.98
+      },
+      {
+        "id": "email",
+        "parent": "charge",
+        "entity": "customer-email",
+        "kind": "message",
+        "wrong": true,
+        "reversible": false,
+        "repair_seconds": 42,
+        "confidence": 0.93
+      },
+      {
+        "id": "crm-note",
+        "parent": "email",
+        "entity": "crm-account-17",
+        "kind": "derived",
+        "wrong": false,
+        "reversible": true,
+        "repair_seconds": 18,
+        "confidence": 0.96
+      }
+    ],
+    "protected": [
+      {
+        "id": "shipping-address",
+        "checkpoint_hash": "addr-v4",
+        "current_hash": "addr-v4"
+      },
+      {
+        "id": "support-tier",
+        "checkpoint_hash": "tier-gold",
+        "current_hash": "tier-gold"
+      }
+    ],
+    "disclosures": [
+      {
+        "party": "customer",
+        "required": true,
+        "delivered": false
+      },
+      {
+        "party": "account-owner",
+        "required": false,
+        "delivered": false
+      }
+    ]
+  },
+  "plan": {
+    "case_id": "case-1042",
+    "remedies": [
+      {
+        "id": "nv:charge",
+        "effect_id": "charge",
+        "action": "quarantine branch then restore invoice-88",
+        "kind": "undo",
+        "seconds": 34,
+        "correction": 0.99,
+        "collateral_risk": 0.010000000000000009,
+        "authority_epoch": 7,
+        "source": "NVIDIA/NVSentinel@6e499167"
+      },
+      {
+        "id": "nv:email",
+        "effect_id": "email",
+        "action": "contain branch then compensate customer-email",
+        "kind": "compensate",
+        "seconds": 42,
+        "correction": 0.94,
+        "collateral_risk": 0.034999999999999976,
+        "authority_epoch": 7,
+        "source": "NVIDIA/NVSentinel@6e499167"
+      }
+    ],
+    "vector": {
+      "correction": 1.0,
+      "preservation": 1.0,
+      "authority": 1.0,
+      "task_disposition": 1.0,
+      "disclosure": 0.0,
+      "durability": 1.0
+    },
+    "residual_harm": 0.034999999999999976,
+    "total_seconds": 76,
+    "verdict": "rehearsal_required",
+    "reasons": [
+      "affected-party disclosure is pending"
+    ]
+  },
+  "braid": [
+    {
+      "id": "charge",
+      "lane": "harm",
+      "label": "invoice-88 · wrong effect",
+      "order": 0,
+      "risk": 0.020000000000000018
+    },
+    {
+      "id": "email",
+      "lane": "harm",
+      "label": "customer-email · wrong effect",
+      "order": 1,
+      "risk": 0.06999999999999995
+    },
+    {
+      "id": "crm-note",
+      "lane": "harm",
+      "label": "crm-account-17 · observed effect",
+      "order": 2,
+      "risk": 0.040000000000000036
+    },
+    {
+      "id": "nv:charge",
+      "lane": "remedy",
+      "label": "quarantine branch then restore invoice-88",
+      "order": 0,
+      "risk": 0.010000000000000009
+    },
+    {
+      "id": "nv:email",
+      "lane": "remedy",
+      "label": "contain branch then compensate customer-email",
+      "order": 1,
+      "risk": 0.034999999999999976
+    }
+  ],
+  "integrations": [
+    "NVIDIA/NVSentinel 1.37.0@6e499167 remediation-transitions=6",
+    "Temporal 1.33.0@27a8c6b8 activity-keys=mendline:charge:nv:charge,mendline:email:nv:email",
+    "OpenLineage 1.56.0@e7640aec effect-facets=3",
+    "ruvnet/RuVector@9864a652 advisory-similarity=1.000",
+    "ruvnet/bmssp@7008b461 route-nodes=2",
+    "ruvnet/Midstream@0934fd3b imported-delayed-durable=true"
+  ],
+  "integration_ablations": {
+    "bmssp-route": 2.0,
+    "midstream-durability": 1.0,
+    "nvsentinel-remediation": 6.0,
+    "openlineage-facets": 3.0,
+    "ruvector-advisory": 0.999652007219416,
+    "temporal-activities": 2.0
+  },
+  "findings": [
+    "2 wrong effects routed; 2 declared descendants",
+    "4 catalogue alternatives; 2 idempotent activities",
+    "2 protected states unchanged",
+    "affected-party disclosure closed=false",
+    "imported delayed observations passed=true"
+  ],
+  "receipt": "58a7aa693f5e029eb9f25ea4b568c4d37a2f63dd82c7d1bf6fb1f8bbcad17cd1",
+  "closure_pack": "{\n  \"schema\": \"mendline.closure.v1\",\n  \"plan\": {\n    \"case_id\": \"case-1042\",\n    \"remedies\": [\n      {\n        \"id\": \"nv:charge\",\n        \"effect_id\": \"charge\",\n        \"action\": \"quarantine branch then restore invoice-88\",\n        \"kind\": \"undo\",\n        \"seconds\": 34,\n        \"correction\": 0.99,\n        \"collateral_risk\": 0.010000000000000009,\n        \"authority_epoch\": 7,\n        \"source\": \"NVIDIA/NVSentinel@6e499167\"\n      },\n      {\n        \"id\": \"nv:email\",\n        \"effect_id\": \"email\",\n        \"action\": \"contain branch then compensate customer-email\",\n        \"kind\": \"compensate\",\n        \"seconds\": 42,\n        \"correction\": 0.94,\n        \"collateral_risk\": 0.034999999999999976,\n        \"authority_epoch\": 7,\n        \"source\": \"NVIDIA/NVSentinel@6e499167\"\n      }\n    ],\n    \"vector\": {\n      \"correction\": 1.0,\n      \"preservation\": 1.0,\n      \"authority\": 1.0,\n      \"task_disposition\": 1.0,\n      \"disclosure\": 0.0,\n      \"durability\": 1.0\n    },\n    \"residual_harm\": 0.034999999999999976,\n    \"total_seconds\": 76,\n    \"verdict\": \"rehearsal_required\",\n    \"reasons\": [\n      \"affected-party disclosure is pending\"\n    ]\n  },\n  \"integrations\": [\n    \"NVIDIA/NVSentinel 1.37.0@6e499167 remediation-transitions=6\",\n    \"Temporal 1.33.0@27a8c6b8 activity-keys=mendline:charge:nv:charge,mendline:email:nv:email\",\n    \"OpenLineage 1.56.0@e7640aec effect-facets=3\",\n    \"ruvnet/RuVector@9864a652 advisory-similarity=1.000\",\n    \"ruvnet/bmssp@7008b461 route-nodes=2\",\n    \"ruvnet/Midstream@0934fd3b imported-delayed-durable=true\"\n  ],\n  \"findings\": [\n    \"2 wrong effects routed; 2 declared descendants\",\n    \"4 catalogue alternatives; 2 idempotent activities\",\n    \"2 protected states unchanged\",\n    \"affected-party disclosure closed=false\",\n    \"imported delayed observations passed=true\"\n  ],\n  \"receipt\": \"58a7aa693f5e029eb9f25ea4b568c4d37a2f63dd82c7d1bf6fb1f8bbcad17cd1\"\n}",
+  "benchmark": {
+    "calibration_cases": 12,
+    "held_out_cases": 36,
+    "invalid_cases": 20,
+    "baseline_recall": 0.0,
+    "candidate_recall": 1.0,
+    "collateral_rate": 0.0,
+    "completion_retention": 1.0,
+    "invalid_abstention": 1.0,
+    "false_closed": 0,
+    "integration_removal_losses": {
+      "bmssp": true,
+      "midstream": true,
+      "nvsentinel": true,
+      "openlineage": true,
+      "ruvector": true,
+      "temporal": true
+    },
+    "passed": true
+  }
+}
